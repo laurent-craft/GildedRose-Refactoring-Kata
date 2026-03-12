@@ -10,7 +10,7 @@ public class QualityUtils {
      * @param amount amount of quality lost
      */
     public static void decreaseQuality(Item item, int amount) {
-        if(item.sellIn > 0) {
+        if(item.sellIn >= 0) {
             item.quality = item.quality - amount;
         } else {
             item.quality = item.quality - 2 * amount;

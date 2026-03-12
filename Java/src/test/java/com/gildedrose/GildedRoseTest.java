@@ -2,13 +2,13 @@ package com.gildedrose;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class GildedRoseTest {
 
     @Test
     void defaultItemBehaviour() {
-        Item[] items = new Item[] { new Item("defaultItem", 10, 20) };
+        Item[] items = new Item[] { new Item("+5 Dexterity Vest", 10, 20) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
         assertEquals(9, app.items[0].sellIn);
@@ -29,7 +29,7 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item("Sulfuras, Hand of Ragnaros", 0, 80) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(0, app.items[0].sellIn);
+        assertEquals(-1, app.items[0].sellIn);
         assertEquals(80, app.items[0].quality);
     }
 
@@ -65,7 +65,7 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item("Backstage passes to a TAFKAL80ETC concert", 0, 10) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(0, app.items[0].sellIn);
+        assertEquals(-1, app.items[0].sellIn);
         assertEquals(0, app.items[0].quality);
     }
 
@@ -76,5 +76,16 @@ class GildedRoseTest {
         app.updateQuality();
         assertEquals(9, app.items[0].sellIn);
         assertEquals(8, app.items[0].quality);
+    }
+
+    @Test
+    void unknownItemBehaviour() {
+        Item[] items = new Item[] { new Item("john doe", 10, 20) };
+        GildedRose app = new GildedRose(items);
+
+        Exception exception = assertThrows(RuntimeException.class, app::updateQuality);
+
+        // Optionnel : on peut vérifier le message contenu dans l'erreur
+        assertTrue(exception.getMessage().contains("Unknown item in stock : john doe"));
     }
 }

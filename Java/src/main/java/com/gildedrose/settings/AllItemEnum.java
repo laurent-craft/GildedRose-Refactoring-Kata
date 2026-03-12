@@ -32,7 +32,7 @@ public enum AllItemEnum {
     LEGENDARY{
         @Override
         public void updateQuality(Item item){
-            item.sellIn--;
+            //Legendary is immuable.
         }
     },
 

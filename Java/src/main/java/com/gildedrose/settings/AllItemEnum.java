@@ -18,9 +18,9 @@ public enum AllItemEnum {
     CHEESE(){
         @Override
         public void updateQuality(Item item){
-            if(item.quality < DEFAULT_MAX_QUALITY){
-                item.sellIn--;
+            item.sellIn--;
 
+            if(item.quality < DEFAULT_MAX_QUALITY){
                 QualityUtils.increaseQuality(item, DEFAULT_QUALITY_INCREASE);
 
                 //Quality cannot exceed DEFAULT_MAX_QUALITY.

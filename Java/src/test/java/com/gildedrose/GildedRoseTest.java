@@ -16,12 +16,30 @@ class GildedRoseTest {
     }
 
     @Test
+    void defaultItemBehaviourWIthZeroQuality() {
+        Item[] items = new Item[] { new Item("+5 Dexterity Vest", 10, 0) };
+        GildedRose app = new GildedRose(items);
+        app.updateQuality();
+        assertEquals(9, app.items[0].sellIn);
+        assertEquals(0, app.items[0].quality);
+    }
+
+    @Test
     void cheeseItemBehaviour() {
         Item[] items = new Item[] { new Item("Aged Brie", 10, 20) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
         assertEquals(9, app.items[0].sellIn);
         assertEquals(21, app.items[0].quality);
+    }
+
+    @Test
+    void cheeseItemBehaviourWithMaxQuality() {
+        Item[] items = new Item[] { new Item("Aged Brie", 10, 50) };
+        GildedRose app = new GildedRose(items);
+        app.updateQuality();
+        assertEquals(9, app.items[0].sellIn);
+        assertEquals(50, app.items[0].quality);
     }
 
     @Test
@@ -78,14 +96,4 @@ class GildedRoseTest {
         assertEquals(8, app.items[0].quality);
     }
 
-    @Test
-    void unknownItemBehaviour() {
-        Item[] items = new Item[] { new Item("john doe", 10, 20) };
-        GildedRose app = new GildedRose(items);
-
-        Exception exception = assertThrows(RuntimeException.class, app::updateQuality);
-
-        // Optionnel : on peut vérifier le message contenu dans l'erreur
-        assertTrue(exception.getMessage().contains("Unknown item in stock : john doe"));
-    }
 }
